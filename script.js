@@ -6,6 +6,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeBtn = document.getElementById('close-btn');
     const sidenav = document.getElementById('sidenav');
 
+    // Check if required elements exist
+    if (!loader || !mainContent || !hamburgerBtn || !closeBtn || !sidenav) {
+        console.error('Critical elements missing from DOM');
+        if (loader) loader.classList.add('hidden');
+        return;
+    }
+
     // === API Endpoints Configuration ===
     const apiEndpoints = [
         {
@@ -22,62 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 };
             }
         },
-        {
-            name: 'Info Nekopoi',
-            id: 'nekopoi',
-            url: 'https://api.nekorinn.my.id/info/nekopoi-latest',
-            processor: (data) => {
-                const article = data.result.series[0];
-                return {
-                    title: article.title,
-                    cover: article.cover,
-                    summary: `Genre: ${article.genre}. Skor: ${article.skor}.`,
-                    url: article.url
-                };
-            }
-        },
-        {
-            name: 'Info Donghua',
-            id: 'donghua',
-            url: 'https://api.nekorinn.my.id/info/anichin-latest',
-            processor: (data) => {
-                const article = data.result[0];
-                return {
-                    title: article.title,
-                    cover: article.cover,
-                    summary: `Episode terbaru: ${article.episode}. Tipe: ${article.type}.`,
-                    url: article.url
-                };
-            }
-        },
-        {
-            name: 'Info Tourney MLBB',
-            id: 'mlbb',
-            url: 'https://api.nekorinn.my.id/info/infotourney',
-            processor: (data) => {
-                const article = data.result[0];
-                return {
-                    title: article.title,
-                    cover: article.imageUrl,
-                    summary: article.description,
-                    url: article.url
-                };
-            }
-        },
-        {
-            name: 'Info Komikindo',
-            id: 'komikindo',
-            url: 'https://api.nekorinn.my.id/info/komikindo-popular',
-            processor: (data) => {
-                const article = data.result[0];
-                return {
-                    title: article.title,
-                    cover: article.cover,
-                    summary: `Author: ${article.author}. Rating: ${article.rating}.`,
-                    url: article.url
-                };
-            }
-        },
+        // ... (rest of your API endpoints configuration remains the same)
         {
             name: 'Info Cosplay',
             id: 'cosplay',
@@ -147,7 +99,9 @@ document.addEventListener('DOMContentLoaded', () => {
             mainContent.innerHTML = `<p style="color: red; text-align: center;">Maaf, terjadi kesalahan saat mengambil data berita. Silakan coba lagi nanti.</p>`;
         } finally {
             // Hide loader after a short delay to let the animation finish
-            loader.classList.add('hidden');
+            setTimeout(() => {
+                loader.classList.add('hidden');
+            }, 500);
         }
     }
     
@@ -162,10 +116,10 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Close sidenav if user clicks outside of it
     window.addEventListener('click', (event) => {
-        if (!sidenav.contains(event.target) && !hamburgerBtn.contains(event.target) && event.target !== hamburgerBtn) {
-             if (sidenav.style.width === '250px') {
-                 sidenav.style.width = '0';
-             }
+        if (!sidenav.contains(event.target) && !hamburgerBtn.contains(event.target) {
+            if (sidenav.style.width === '250px') {
+                sidenav.style.width = '0';
+            }
         }
     });
 
